@@ -1,6 +1,3 @@
-https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-1.html
-
-<link rel="stylesheet" href="{{ '/recursos/css/style.css' | relative_url }}">
 
 # Proyecto final Sistema Operativos Diurna
 Proyecto Final SO Grupo 4
@@ -29,3 +26,8 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
 
 ## Repositorio
 https://github.com/orejuela-ex/Proyecto-SO-g04.git
+
+## Link de la pagina
+https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-1.html
+
+<link rel="stylesheet" href="{{ '/recursos/css/style.css' | relative_url }}">
