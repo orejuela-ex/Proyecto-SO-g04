@@ -184,3 +184,52 @@ hr {
     margin-top: 35px;
   }
 }
+body {
+  margin: 0;
+}
+
+.page-header {
+  text-align: center;
+}
+
+.project-name {
+  margin: 0 0 10px;
+}
+
+.project-tagline {
+  margin: 0 0 25px;
+  font-weight: 400;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Barra de navegación */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.8rem 1rem;
+  background: #100b1c;
+  border-bottom: 1px solid #7626e8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-nav a {
+  color: #c084fc;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: 0.3s;
+}
+
+.site-nav a:hover {
+  background: #7626e8;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(182, 92, 255, 0.4);
+}
