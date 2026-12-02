@@ -53,10 +53,12 @@ Herramientas: make, rsync, curl, git y wget.
 
 Comandos: `lsblk`, `df -h`, `cat /etc/fstab`, `make --version`, `rsync --version`, `curl --version`, `git --version`, `wget --version`
 
-<img width="1280" height="800" alt="01-g04-consola-particionado-fstab" src="https://github.com/user-attachments/assets/f2fc778f-382b-40b0-8408-c70e645bafbb" />
+<img width="1280" height="800" alt="Image 2026-12-02 at 2 13 15 PM" src="https://github.com/user-attachments/assets/d85b657d-3bc3-48a1-8aec-647078d5fdcc" />
 
 
-<img width="1280" height="800" alt="02-g04-consola-hostname-paquetes" src="https://github.com/user-attachments/assets/1ea74328-9edc-43ed-a2de-2698d00090f4" />
+<img width="1280" height="800" alt="Image 2026-12-02 at 2 13 04 P" src="https://github.com/user-attachments/assets/79bdfb64-cbcd-43c3-9ce6-af66662f2afe" />
+
+
 
 Una vez encendido el sistema, revisamos en la terminal que las particiones hubieran quedado bien creadas y montadas automáticamente al prender el equipo (`lsblk`, `df -h` y `cat /etc/fstab`). Después confirmamos el nombre de la máquina (`g04-consola`) e instalamos las cinco herramientas obligatorias (`make`, `rsync`, `curl`, `git` y `wget`), comprobando la versión de cada una para asegurarnos de que funcionaran bien.
 
