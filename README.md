@@ -17,6 +17,10 @@ Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar 
 |---|---|---|
 | Debian | AlmaLinux | Rocky Linux |
 
+## Cuadro comparativo del instalador
+
+Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, comando para instalar y actualizar paquetes, firewall, grupo de administradores y comando para iniciar y detener servicios).
+
 ## Conclusiones
 
 ## Uso de inteligencia artificial
