@@ -44,10 +44,10 @@ Creamos la máquina virtual `g04-consola` en VirtualBox usando la imagen ISO min
 
 | Partición | Tamaño | Por qué |
 |---|---|---|
-| / | 15 G | Guarda el sistema operativo base AlmaLinux 9 y los programas principales |
-| /var | 4 G | Separa los registros y archivos que cambian seguido para no llenar el sistema |
+| / | 10 G | Guarda el sistema operativo base AlmaLinux 9 y los programas principales |
+| /var | 5 G | Separa los registros y archivos que cambian seguido para no llenar el sistema |
 | swap | 2 G | Ayuda a la memoria RAM cuando el equipo tiene mucho trabajo |
-| /home | 4 G | Guarda los archivos y carpetas personales del usuario `lguetio` |
+| /home | 8 G | Guarda los archivos y carpetas personales del usuario `lguetio` |
 
 Herramientas: make, rsync, curl, git y wget.
 
@@ -64,25 +64,25 @@ Una vez encendido el sistema, revisamos en la terminal que las particiones hubie
 
 ## 3. Red
 
-<img width="1280" height="800" alt="05-g04-grafica-red-ssh" src="https://github.com/user-attachments/assets/efe03131-2a2c-4527-b8c3-e93b73cac934" />
+<img width="1025" height="637" alt="img 2026-12-02 160259" src="https://github.com/user-attachments/assets/43591dfc-507a-4458-ab39-b908725fedfa" />
 
-<img width="1280" height="800" alt="06-g04-consola-red-ssh" src="https://github.com/user-attachments/assets/c88db331-9fbf-4b33-974f-d3dd23e82ee9" />
 
-Revisamos la conexión de red en ambas máquinas usando el comando `ip a`. Comprobamos que tanto `g04-grafica` como `g04-consola` tienen su tarjeta de red encendida y recibieron una dirección IP automática (`10.0.2.15`) gracias a VirtualBox, lo que les permite conectarse entre sí y tener salida a Internet para descargar actualizaciones y programas.
+<img width="1280" height="800" alt="I 2026-12-02 at 2 13 44 PM" src="https://github.com/user-attachments/assets/94476d5b-2ea2-470f-a95b-c6781a223a9b" />
+
+Agregamos un segundo adaptador de red en modo **Adaptador solo-anfitrión (Host-Only)** en ambas maquinas virtuales dentro de VirtualBox (manteniendo el Adaptador 1 en NAT para salida a Internet). Al revisar con `ip a`, comprobamos que `g04-grafica` recibio la IP privada `192.168.56.101` y `g04-consola` recibio `192.168.56.102`, verificamos la conectividad bidireccional mediante pruebas de `ping` exitosas (0% perdida de paquetes) en ambos sentidos.
 
 ## 4. SSH
 
-<img width="1280" height="800" alt="05-g04-grafica-red-ssh" src="https://github.com/user-attachments/assets/7796464b-158a-45a6-a9f4-17c8277681dd" />
+<img width="1280" height="800" alt="img2026-12-02 at 2 13 30 PM" src="https://github.com/user-attachments/assets/36553199-5340-4589-9684-9e4e44a6aeff" />
 
-<img width="1280" height="800" alt="06-g04-consola-red-ssh" src="https://github.com/user-attachments/assets/617a10e2-18e6-4fde-8f58-68ea1b86be7c" />
+Activamos el servicio SSH en ambas máquinas (`ssh` en Debian y `sshd` en AlmaLinux) y comprobamos el acceso remoto abriendo una sesión SSH activa desde la terminal de `g04-grafica` hacia `g04-consola` (`ssh lguetio@192.168.56.102`), verificando dentro de la sesión remota la fecha (`date`), el nombre del equipo (`hostname`), el usuario (`whoami`) y el código del grupo (`ND04-6XQ7`).
 
-Activamos y encendimos el servicio SSH en los dos sistemas operativos (`ssh` en Debian y `sshd` en AlmaLinux) para poder conectarnos a las máquinas de forma remota desde otra terminal. Con el comando `systemctl status` confirmamos que el servicio aparece en verde (`active (running)`), que arranca solo cada vez que prendemos las máquinas y que está listo para recibir conexiones por el puerto 22.
 
 ## 5. Instantáneas:
-<img width="1275" height="717" alt="07-Virtualbox-instantaneas" src="https://github.com/user-attachments/assets/d6bb2046-a9d1-4f19-96d7-c2bb13e4b691" />
+<img width="1273" height="715" alt="Instantanea" src="https://github.com/user-attachments/assets/c1459dcb-f4bb-4258-bbf6-68be0caae974" />
 
+Una vez verificadas las particiones, las herramientas, la red y el acceso SSH en ambas máquinas virtuales, las apagamos correctamente y guardamos las instantáneas con el nombre `instalacion-limpia` en tanto `g04-grafica1` como `g04-consola` para conservar un punto limpio de restauración.
 
-Cuando ya teníamos las dos máquinas listas, actualizadas y con todos los programas instalados, expulsamos los discos de instalación (`.iso`) para que no volvieran a arrancar desde el instalador y apagamos ambos equipos correctamente. Luego entramos a VirtualBox y guardamos una instantánea llamada `Estado-Base-Sprint1` en cada máquina (`g04-grafica1` y `g04-consola`). Esto nos sirve como copia de seguridad para volver a este punto limpio si algo sale mal en los próximos sprints.
 
 ## Código del sprint 1
 Grafica
