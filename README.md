@@ -13,18 +13,9 @@ Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar 
 | Luna Pachon | Docker, scripts y sitio web |
 
 # Distribución del grupo
-
 | VM gráfica | VM de consola | Imagen base del Dockerfile |
 |---|---|---|
-| Debian | Alma Linux | Rocky Linux |
-## Páginas del proyecto
-
-- [Plan](plan/plan-de-trabajo.md)
-- [Ficha Versión](plan/ficha-version.md)
-- [Sprint 1 · Montaje](sprint-1.md)
-- [Sprint 2 · Servicios](sprint-2.md)
-- [Sprint 3 · Cierre](sprint-3.md)
-
+| Debian | AlmaLinux | Rocky Linux |
 
 ## Conclusiones
 
