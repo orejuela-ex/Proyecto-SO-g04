@@ -56,7 +56,7 @@ python3 -m http.server 8080 &
 sudo firewall-cmd --add-port=8080/tcp
 sudo firewall-cmd --list-ports
 
-curl -I [http://192.168.56.102:8080](http://192.168.56.102:8080)
+curl -I http://192.168.56.102:8080
 ```
 
 Levantamos un servidor web de prueba en `g04-consola` por el puerto `8080/tcp` y comprobamos el bloqueo inicial del cortafuegos desde `g04-grafica` (`Failed to connect`). Posteriormente habilitamos el puerto en la zona `public` mediante `sudo firewall-cmd --add-port=8080/tcp` y confirmamos el acceso remoto desde la VM gráfica con `curl -I http://192.168.56.102:8080`, obteniendo respuesta `HTTP/1.0 200 OK`.
