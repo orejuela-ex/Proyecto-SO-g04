@@ -1,4 +1,4 @@
-# Sprint 2 - Usuarios, Permisos, Firewall y Automatización
+# Sprint 2 - Usuarios, Permisos, Firewall, Automatización, Procesos y Docker
 
 Grupo 4 - VM gráfica: Debian (`g04-grafica`) - VM consola: AlmaLinux (`g04-consola`)
 
@@ -6,9 +6,12 @@ Grupo 4 - VM gráfica: Debian (`g04-grafica`) - VM consola: AlmaLinux (`g04-cons
 
 ## 1. Usuarios, grupos y permisos compartidos (`/srv/proyecto`)
 
-<img width="1280" height="800" alt="Image 1" src="https://github.com/user-attachments/assets/846c7fc7-0c9e-4628-9881-bc9eec7eaa85" />
+<img width="1280" height="800" alt="sprint2-01-usuarios-grupo" src="https://github.com/user-attachments/assets/b1c87858-584b-47c0-ae6e-8a604e8ba185" />
 
-<img width="1024" height="627" alt="Captura de pantalla 2026-12-03 173318" src="https://github.com/user-attachments/assets/4ab08e2a-42c9-43db-b632-ef53a8eba2d9" />
+<img width="1280" height="800" alt="sprint2-02-sudo-permisos" src="https://github.com/user-attachments/assets/c1c22a33-68c3-4004-a850-d90cb14b8205" />
+
+
+
 
 ```bash
 sudo groupadd proyecto
@@ -28,44 +31,47 @@ sudo chown laura /tmp/demo.txt && sudo chgrp proyecto /tmp/demo.txt
 ls -l /tmp/demo.txt
 ```
 
-Creamos el grupo `proyecto`, los usuarios del equipo (`juanesteban`, `laura`, `luna`) y un usuario externo (`invitado`) en `g04-consola`. Configuramos el directorio compartido `/srv/proyecto` con propietario `root:proyecto` y permisos `2770` (bit SGID activo), comprobando que los miembros del grupo pueden listar y escribir archivos (`ok.txt`, `prueba_laura.txt`), mientras que a `invitado` se le deniega el acceso (`Permission denied`). Además, validamos el control de privilegios `sudo` (confirmando que `lguetio` pertenece al grupo `wheel` mientras `invitado` no está en `sudoers`) y aplicamos cambios de permisos y propiedad (`chmod 750`, `chown` y `chgrp`) sobre `/tmp/demo.txt`.
+Creamos el grupo `proyecto`, los usuarios del equipo (`juanesteban`, `laura`, `luna`) y el usuario externo (`invitado`) en `g04-consola`. Configuramos `/srv/proyecto` con propietario `root:proyecto` y permisos `2770` (bit SGID activo), verificando que los integrantes del grupo pueden listar y crear archivos (`ok.txt`, `prueba_laura.txt`), mientras que `invitado` recibe `Permission denied`. También comprobamos el aislamiento de privilegios `sudo` (`lguetio` en el grupo `wheel` frente a `invitado` fuera de `sudoers`) y ajustamos permisos y propiedad (`chmod 750`, `chown` y `chgrp`) sobre `/tmp/demo.txt`.
 
 ---
 
 ## 2. Administración remota vía SSH y paquetes (`dnf`)
 
-<img width="1024" height="627" alt="Captura de pantalla 2026-12-03 173318" src="https://github.com/user-attachments/assets/342aecc1-d6fc-477f-b402-a178d5af138d" />
+<img width="1280" height="800" alt="sprint2-04-ssh-update" src="https://github.com/user-attachments/assets/efd06053-87e5-40f3-bc3c-78106c80f475" />
+
 
 ```bash
 ssh lguetio@192.168.56.102
 sudo dnf update -y
 ```
 
-Desde `g04-grafica` nos conectamos vía SSH hacia `g04-consola` (`192.168.56.102`) para ejecutar tareas administrativas con privilegios `sudo`, verificando la resolución de dependencias y actualización de paquetes con `dnf`.
+Desde `g04-grafica` establecimos conexión remota vía SSH hacia `g04-consola` (`192.168.56.102`) para ejecutar tareas administrativas con `sudo` y verificar la gestión de paquetes mediante `dnf`.
 
 ---
 
 ## 3. Firewall (`firewalld`) y servicio HTTP (`8080/tcp`)
 
-<img width="1280" height="800" alt="p Image 2026-12-03 at 11 50 19 AM" src="https://github.com/user-attachments/assets/1972c8c3-c2a7-461f-8fb8-3315d1907c46" />
+<img width="1280" height="800" alt="sprint2-03-firewall-grafica" src="https://github.com/user-attachments/assets/11d14533-e938-404c-95a1-44db00d59d4e" />
 
-<img width="1280" height="800" alt="grafica Image 2026-12-03 at 11 51 02 AM" src="https://github.com/user-attachments/assets/63de61ca-af04-4f58-9da3-0908a21f962f" />
+<img width="1280" height="800" alt="sprint2-03-firewall-consola" src="https://github.com/user-attachments/assets/b705b75b-204b-4214-9724-bae4bbeacd05" />
+
 
 ```bash
 python3 -m http.server 8080 &
 sudo firewall-cmd --add-port=8080/tcp
-sudo firewall-cmd --list-ports
+sudo firewall-cmd --list-all
 
 curl -I http://192.168.56.102:8080
 ```
 
-Levantamos un servidor web de prueba en `g04-consola` por el puerto `8080/tcp` y comprobamos el bloqueo inicial del cortafuegos desde `g04-grafica` (`Failed to connect`). Posteriormente habilitamos el puerto en la zona `public` mediante `sudo firewall-cmd --add-port=8080/tcp` y confirmamos el acceso remoto desde la VM gráfica con `curl -I http://192.168.56.102:8080`, obteniendo respuesta `HTTP/1.0 200 OK`.
+Iniciamos un servidor web en `g04-consola` por el puerto `8080/tcp` y verificamos el bloqueo inicial del cortafuegos desde `g04-grafica` (`Failed to connect`). Luego habilitamos el puerto en la zona `public` con `sudo firewall-cmd --add-port=8080/tcp` y confirmamos el acceso desde la VM gráfica mediante `curl -I http://192.168.56.102:8080`, obteniendo `HTTP/1.0 200 OK`.
 
 ---
 
 ## 4. Automatización con script Bash (`organizar.sh`) y lanzador `.desktop`
 
-<img width="1280" height="800" alt="mage 2026-12-03 at 11 51 16 AM" src="https://github.com/user-attachments/assets/11c80a3e-7f0d-4314-be8f-b0bc006fd7ca" />
+<img width="1280" height="800" alt="sprint2-05-script-grafico-ejecucion" src="https://github.com/user-attachments/assets/78b36e38-9620-468f-89a2-620f92f6c96c" />
+
 
 ```bash
 chmod +x /home/laura/organizar.sh
@@ -73,35 +79,69 @@ cat /home/laura/.local/share/applications/miscript.desktop
 cat /home/laura/organizar.sh
 ```
 
-Creamos el script en Bash `/home/laura/organizar.sh` con permisos de ejecución (`chmod +x`) para organizar automáticamente archivos `.txt` dentro de `/home/laura/pruebas/textos`, y lo integramos al menú de aplicaciones de escritorio mediante el lanzador `/home/laura/.local/share/applications/miscript.desktop`.
+Implementamos el script `/home/laura/organizar.sh` con permisos de ejecución (`chmod +x`) para clasificar automáticamente archivos `.txt` dentro de `/home/laura/pruebas/textos`, y lo registramos en el menú de escritorio de `g04-grafica` mediante `/home/laura/.local/share/applications/miscript.desktop`.
 
 ---
 
-## 5. Gestión y monitoreo de procesos (`ps`, `pstree`, `top`, `nice` y señales)
+## 5. Script de respaldo con validaciones y códigos de salida (`backup.sh`)
 
-<img width="1113" height="609" alt="Captura imagen 2026-12-03 185624" src="https://github.com/user-attachments/assets/0d7eefc3-a5f5-484b-9f39-2be4c650ee48" />
+<img width="1280" height="800" alt="sprint2-06-script-consola-codigo" src="https://github.com/user-attachments/assets/f9ffddc4-462a-4cbf-82e7-9f000dcce15e" />
 
-<img width="1095" height="628" alt="imagen cap2026-12-03 185800" src="https://github.com/user-attachments/assets/4284cbbf-d734-45ee-8dec-73fbf17fa4eb" />
 
-<img width="1105" height="612" alt="C de pantalla imagen 2026-12-03 185944" src="https://github.com/user-attachments/assets/02ec6c40-9128-459a-a820-d343807d8455" />
+<img width="1280" height="800" alt="sprint2-06-consola-ejecucion" src="https://github.com/user-attachments/assets/f9185de8-6e8a-4c15-a6f1-a5fca0da02c4" />
 
 ```bash
-cat << 'EOF' > ~/zombi.py
-import os, time
-padre = os.getpid()
-hijo = os.fork()
-if hijo == 0:
-    os._exit(0)
-print("Padre:", padre, "Zombi:", hijo)
-time.sleep(60)
-EOF
-
-python3 ~/zombi.py &
-nice -n 5 sleep 300 &
-kill -STOP $!
-pstree -p $USER
-ps -eo pid,ppid,stat,comm | grep -E "STAT|R|S|T|Z" | head -n 18
-top -b -n 1 | head -n 10
+chmod +x backup.sh
+./backup.sh ; echo "Codigo: $?"
+./backup.sh /tmp/respaldos ; echo "Codigo: $?"
+sudo chmod -R a+rX /srv/proyecto
+./backup.sh /tmp/respaldos ; echo "Codigo: $?"
+ls -lh /tmp/respaldos
 ```
 
-En `g04-consola` (`192.168.56.102`) ejecutamos pruebas de ciclo de vida, prioridad y estados de procesos en Linux. Creamos el script `~/zombi.py` para generar un proceso hijo en estado zombi (`Z`), lanzamos un proceso en segundo plano con prioridad ajustada mediante `nice -n 5 sleep 300 &` y lo detuvimos con la señal `kill -STOP`. Posteriormente verificamos la jerarquía padre-hijo con `pstree -p`, inspeccionamos los identificadores y estados con `ps -eo pid,ppid,stat,comm` y confirmamos los contadores de procesos activos, detenidos y zombis (`1 running, 111 sleeping, 1 stopped, 1 zombie`) mediante `top -b -n 1`.
+Desarrollamos `backup.sh` en `g04-consola` con control de argumentos, verificación de existencia de `/srv/proyecto` y manejo explícito de códigos de retorno (`exit 1` por falta de ruta destino, `exit 3` cuando falla la copia por permisos y `exit 0` cuando se genera el respaldo con marca de tiempo dentro de `/tmp/respaldos`).
+
+---
+
+## 6. Gestión y monitoreo de procesos (`ps`, `renice`, `kill`, `pstree` y `top`)
+
+<img width="1280" height="800" alt="sprint2-07-procesos-consola-1" src="https://github.com/user-attachments/assets/8f9d75e7-e130-44b8-9b8d-8d9b56c3d895" />
+
+
+<img width="1280" height="800" alt="sprint2-07-procesos-consola-2" src="https://github.com/user-attachments/assets/c8fe2871-1604-4005-8aae-acb2358e9a5c" />
+
+
+<img width="1280" height="800" alt="sprint2-07-consola-procesos-3" src="https://github.com/user-attachments/assets/a6001fdd-0c5a-41c8-91c0-1514296d8cba" />
+
+
+```bash
+sleep 600 &
+ps -l -C sleep
+renice -n 10 -p 6285
+kill 6285
+pstree -p lguetio
+head -n 5 /proc/1/status
+top
+```
+
+Ejecutamos pruebas de prioridades, señales e inspección del sistema de archivos `/proc` en `g04-consola`. Modificamos el valor `nice` de un proceso en segundo plano (`renice -n 10`) antes de terminarlo con `kill`, visualizamos la jerarquía padre-hijo con `pstree -p`, consultamos el estado de `systemd` en `/proc/1/status` y validamos en `top` los contadores de procesos (`1 running, 107 sleeping, 1 stopped, 1 zombie`).
+
+---
+
+## 7. Instalación de Docker Engine, almacenamiento en `/var` y contenedor `hello-world`
+
+<img width="1280" height="800" alt="sprint2-08-docker-consola" src="https://github.com/user-attachments/assets/d8f97d4b-b5e7-413e-8630-e6a7e413625a" />
+
+
+<img width="1280" height="800" alt="sprint2-08-docker-consola-2" src="https://github.com/user-attachments/assets/808e5ba8-d8ed-4a1f-bc1c-fdcd0c80d509" />
+
+
+```bash
+docker version
+systemctl is-enabled docker
+docker run --rm hello-world
+docker ps -a
+df -h /var
+```
+
+Instalamos y habilitamos Docker Engine (`29.10.1`) en `g04-consola`, verificando que su directorio raíz (`Docker Root Dir: /var/lib/docker`) reside sobre la partición dedicada `/dev/sda2` montada en `/var` (`5.0G`). Finalmente ejecutamos un contenedor de prueba (`hello-world`) confirmando el funcionamiento correcto del motor de contenedores y la limpieza automática posterior (`docker ps -a`).
