@@ -70,6 +70,7 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
 ## Conclusiones
 
 ## Uso de inteligencia artificial
+Utilizamos inteligencia artificial como herramienta de guía para estructurar y redactar de forma técnica nuestra documentación, apoyar la maquetación en HTML y CSS del sitio GitHub Pages, y resolver dudas puntualizadas durante la configuración de red y servicios en las maquinas virtuales.
 
 ## Repositorio
 https://github.com/orejuela-ex/Proyecto-SO-g04.git
