@@ -135,11 +135,6 @@ Ejecutamos pruebas de prioridades, señales e inspección del sistema de archivo
 
 <img width="1280" height="800" alt="sprint2-08-docker-consola-2" src="https://github.com/user-attachments/assets/808e5ba8-d8ed-4a1f-bc1c-fdcd0c80d509" />
 
-A continuación, anexamos el video donde se evidencia el proceso realizado durante el Sprint 2
-
-https://youtu.be/hW9gQdJhXbM?si=3tJUrGCHRh3qFijP
-
-
 
 ```bash
 docker version
@@ -150,5 +145,9 @@ df -h /var
 ```
 
 Instalamos y habilitamos Docker Engine (`29.10.1`) en `g04-consola`, verificando que su directorio raíz (`Docker Root Dir: /var/lib/docker`) reside sobre la partición dedicada `/dev/sda2` montada en `/var` (`5.0G`). Finalmente ejecutamos un contenedor de prueba (`hello-world`) confirmando el funcionamiento correcto del motor de contenedores y la limpieza automática posterior (`docker ps -a`).
+
+A continuación, anexamos el video donde se evidencia el proceso realizado durante el Sprint 2
+
+https://youtu.be/hW9gQdJhXbM?si=3tJUrGCHRh3qFijP
 
 
