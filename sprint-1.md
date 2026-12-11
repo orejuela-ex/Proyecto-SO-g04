@@ -94,6 +94,7 @@ Consola
 
 A continuación, anexamos el video donde se evidencia el proceso realizado durante el Sprint 1, incluyendo la configuración de las máquinas virtuales, la instalación de los sistemas operativos y las verificaciones realizadas.
 
+
 [ Ver video del Sprint 1 en YouTube](https://youtu.be/g-9nv0PGSKA)
 
 ```bash
