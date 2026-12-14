@@ -5,7 +5,6 @@ title: Sprint 3 · Cierre
 
 # Sprint 3 · Cierre
 
-**Video del sprint (5 min):** [Ver sustentación en YouTube](enlace-de-youtube)
 
 ---
 
@@ -14,8 +13,7 @@ title: Sprint 3 · Cierre
 * **Imagen base:** Rocky Linux 9 (`rockylinux:9` — [Ver en Docker Hub](https://hub.docker.com/_/rockylinux))
 * **Enlace al Dockerfile en el repositorio:** [Dockerfile](Dockerfile)
 * **Capturas de `docker build` y `docker images`:**
-  ![Construcción de imagen y listado](evidencias/01-docker-build-images-g04.png)
-
+ 
 ---
 
 ## 2. Contenedor
