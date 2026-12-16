@@ -14,7 +14,8 @@ title: Sprint 3 · Cierre
 - **Enlace al Dockerfile en el repositorio:** [Dockerfile](Dockerfile)
 - **Capturas de `docker build` y `docker images`:**
 
-[PEGAR AQUÍ FOTO 1: docker build -t g04-rocky:1.0 . && docker images]
+<img width="1280" height="800" alt="WhatsApp Image 2026-12-16 at 4 24 57 PM" src="https://github.com/user-attachments/assets/4b11f75c-6a8c-4738-86fe-b019f971ca50" />
+
 
 ---
 
@@ -32,11 +33,13 @@ title: Sprint 3 · Cierre
 
 - **Evidencia 2a (`run`, `ps`, `exec`, `logs`):**  
 
-[PEGAR AQUÍ FOTO 2: docker run, ps, exec whoami y logs]
+<img width="1280" height="800" alt="02a-contnedor-run-ps-exec-logs-g04" src="https://github.com/user-attachments/assets/9a3cbd13-558b-4947-80cc-91353d617984" />
+
 
 - **Evidencia 2b (`inspect`, `stop`, `rm`):**  
 
-[PEGAR AQUÍ FOTO 3: docker inspect, stop, rm y ps -a]
+<img width="1280" height="800" alt="02b-contenedor-inspect-stop-rm-g04" src="https://github.com/user-attachments/assets/699f6854-c4a9-4559-b062-b93d35e8bdad" />
+
 
 ---
 
@@ -46,15 +49,18 @@ title: Sprint 3 · Cierre
 - **Capturas de `push`, `pull` y `README`:**
   - **Publicación (`docker push`):**  
 
-[PEGAR AQUÍ FOTO 4: docker push sofiaguetio/g04-rocky:1.0]
+<img width="1280" height="800" alt="03a_dockerhub_push_g04" src="https://github.com/user-attachments/assets/edcc05e8-37d0-4ded-8dbe-c2e0b568d3b6" />
+
 
   - **Descarga (`docker pull`):**  
 
-[PEGAR AQUÍ FOTO 5: docker pull sofiaguetio/g04-rocky:1.0]
+<img width="1280" height="800" alt="03b_dockerhub_pull_g04" src="https://github.com/user-attachments/assets/fca3fba5-24f5-4a34-b461-9065bcfce397" />
+
 
   - **Repositorio público y descripción en Docker Hub:**  
 
-[PEGAR AQUÍ FOTO 6: captura web de Docker Hub]
+<img width="1278" height="732" alt="03c_docker_hub_web_readme_g04" src="https://github.com/user-attachments/assets/c8c5e2dd-0be7-45d2-bf34-8d66f31abd66" />
+
 
 ---
 
@@ -63,20 +69,25 @@ title: Sprint 3 · Cierre
 - **Enlace al YAML:** [deployment-g04.yaml](deployment-g04.yaml)
 - **`kubectl get nodes` y `get pods -o wide` (estado inicial con 2 réplicas):**  
 
-[PEGAR AQUÍ FOTO 7: minikube Ready y 2 pods Running]
+<img width="1279" height="719" alt="04a_k8s_nodes_pods_g04" src="https://github.com/user-attachments/assets/901a234b-fc9d-4d73-bd38-8abea05b0fdf" />
+
 
 - **`git --version` y `whoami` dentro del pod:**  
 
-[PEGAR AQUÍ FOTO 8: git version 2.52.1 y estudiante]
+<img width="1279" height="480" alt="04b_k8s_exec_git_whoami_g04" src="https://github.com/user-attachments/assets/369e6e11-0269-41f5-a23e-2546c1e8bfcb" />
+
 
 - **Antes y después de borrar el pod (escalado a 4 réplicas y autorrecuperación):**
   - **Antes de eliminar el Pod (`g04-rocky-deploy-769974c758-6d88l`):**  
 
-[PEGAR AQUÍ FOTO 9: 4 pods Running antes de borrar]
+<img width="1279" height="630" alt="04c_k8s_scale_antes_g04" src="https://github.com/user-attachments/assets/be38f4bc-92f2-455f-845e-89317d49c09c" />
+
 
   - **Después de eliminar el Pod (reemplazado automáticamente por `g04-rocky-deploy-769974c758-vzgg4`):**  
 
-[PEGAR AQUÍ FOTO 10: pod deleted y nuevo pod vzgg4 Running]
+<img width="1279" height="538" alt="04d_k8s_delete_recreate_despues_g04" src="https://github.com/user-attachments/assets/4612dc42-d7e4-40a3-99a0-e2690ce8d582" />
+
+
 
 - **¿Quién recrea el pod?:**  
   El **ReplicaSet** gestionado por el **Deployment** (`g04-rocky-deploy`), a través del controlador de replicación del **kube-controller-manager** en el plano de control de Kubernetes. Al detectar que el número de Pods activos bajó de 4 a 3, reconcilia el estado actual con el estado deseado (`replicas: 4`) y crea automáticamente un nuevo Pod.
