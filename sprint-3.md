@@ -114,6 +114,9 @@ title: Sprint 3 · Cierre
 
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :--- |
-| **Laura** | Configuración de VMs (`g04-consola` y `g04-grafica`), validación del código `ND04-EFUT`, construcción de la imagen `g04-rocky:1.0`, pruebas de ciclo de vida de contenedores (`run`, `ps`, `exec`, `logs`, `inspect`, `stop`, `rm`) y despliegue en Kubernetes. | *(Pegar enlaces/hashes de sus 2 commits)* |
-| **Luna** | Publicación y verificación de portabilidad de `sofiaguetio/g04-rocky:1.0` en Docker Hub, carga de evidencias y apoyo en pruebas y sustentación. | *(Pegar enlaces/hashes de sus 2 commits)* |
-| **Esteban** | Documentación técnica del Sprint 3, estructuración de la página de cierre en GitHub Pages, tabla de errores y validación final del repositorio. | *(Pegar enlaces/hashes de sus 2 commits)* |
+| **Laura** | Configuración de VMs (`g04-consola` y `g04-grafica`), validación del código `ND04-EFUT`, construcción de la imagen `g04-rocky:1.0`, pruebas de ciclo de vida de contenedores (`run`, `ps`, `exec`, `logs`, `inspect`, `stop`, `rm`) y despliegue en Kubernetes. |https://github.com/orejuela-ex/Proyecto-SO-g04/commit/5cfdcef0b549d296fa2b3fa5bf1ded7841a004e5
+https://github.com/orejuela-ex/Proyecto-SO-g04/commit/edfd48cdfc4b093af5d22396a9a107a664fd1625|
+| **Luna** | Publicación y verificación de portabilidad de `sofiaguetio/g04-rocky:1.0` y estructuración de la página de cierre en GitHub Pages. | https://github.com/orejuela-ex/Proyecto-SO-g04/commit/b2de917ea2c39d5a46c12cb6c8beade113fa4ba0
+https://github.com/orejuela-ex/Proyecto-SO-g04/commit/a38968d67b287a183973f74f9e6442f4958eadd2|
+| **Esteban** | Documentación técnica del Sprint 3, tabla de errores y validación final del repositorio. | https://github.com/orejuela-ex/Proyecto-SO-g04/commit/9b98ed4bf0e6a9751b46b3a40db1970dcd2834c9
+|
