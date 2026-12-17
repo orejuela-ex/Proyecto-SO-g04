@@ -69,6 +69,7 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
 </table>
 Conclusiones:
 
+
 Laura Guetio:
 
 Logré configurar y comunicar dos entornos Linux distintos (Debian 12 y AlmaLinux 9) mediante llaves SSH y reglas de firewall, entendiendo cómo proteger servicios y controlar qué puertos quedan abiertos. Además, comprobé la diferencia entre virtualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux 9, aplicando buenas prácticas como el uso de un usuario sin privilegios.
