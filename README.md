@@ -1,29 +1,36 @@
+# Proyecto Final — Sistemas Operativos (Diurna)
 
-# Proyecto final Sistema Operativos Diurna
-Proyecto Final SO Grupo 4
-# Objetivo
-Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar en Docker Hub una imagen propia, desplegarla en Kubernetes y contar lo que hicimos en este sitio.
+Proyecto Final SO — Grupo 4
+
+## Objetivo
+
+Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar en Docker Hub una imagen propia, desplegarla en Kubernetes y documentar el proceso en este sitio.
+
 ## Integrantes y lo que hizo cada uno
 
 | Integrante | Parte del proyecto |
-|---|---|
-| Laura Guetio | Máquinas virtuales, redes, SSH y firewall. |
-| Luna Pachon | Docker, scripts, publicación de imágenes y sitio web|
-| Esteban Orejuela | Coordinación, organización del repositorio y documentación del proyecto. |
+| :--- | :--- |
+| **Laura Guetio** | Máquinas virtuales, redes, SSH y firewall. |
+| **Luna Pachón** | Docker, scripts, publicación de imágenes y sitio web. |
+| **Esteban Orejuela** | Coordinación, organización del repositorio y documentación del proyecto. |
 
-# Distribución del grupo
-| VM Gráfica | VM consola | Imagen base de Dockerfila | 
-|---|---|---|
-| Debian12 | AlmaLinux 9 | Rocky Linux 9 |
+## Distribuciones del grupo y ficha técnica
+
+| VM Gráfica | VM Consola | Imagen base de Dockerfile |
+| :--- | :--- | :--- |
+| **Debian 12** | **AlmaLinux 9** | **Rocky Linux 9** |
+
+* **Debian 12 (Bookworm):** Familia Debian, arquitectura `x86_64`, gestor de paquetes `apt`, entorno gráfico para pruebas y administración remota (`g04-grafica`).
+* **AlmaLinux 9:** Familia RHEL (Red Hat Enterprise Linux), arquitectura `x86_64`, gestor de paquetes `dnf`, servidor de consola para servicios, usuarios, firewall, Docker y Kubernetes (`g04-consola`).
+* **Rocky Linux 9:** Familia RHEL, imagen base oficial ligera (`rockylinux:9`) en Docker Hub utilizada para construir el contenedor `g04-rocky:1.0` con `git`, `curl`, `nano` y `gcc`.
 
 ## Cuadro comparativo del instalador
 
-Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, comando para instalar y actualizar paquetes, firewall, grupo de administradores y comando para iniciar y detener servicios).
 <table>
   <thead>
     <tr>
       <th>Característica</th>
-      <th>VM Gráfica: Debian</th>
+      <th>VM Gráfica: Debian 12</th>
       <th>VM Consola: AlmaLinux 9</th>
       <th>Imagen Base Dockerfile: Rocky Linux 9</th>
     </tr>
@@ -67,32 +74,31 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
     </tr>
   </tbody>
 </table>
-Conclusiones:
 
+## Páginas del proyecto
 
-Laura Guetio:
+* [Sprint 1 — Instalación y configuración inicial](https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-1.html)
+* [Sprint 2 — Usuarios, permisos, firewall, automatización, procesos y Docker](https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-2.html)
+* [Sprint 3 — Dockerfile, Docker Hub y Kubernetes (Cierre)](https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-3.html)
 
+## Conclusiones
+
+**Laura Guetio:**  
 Logré configurar y comunicar dos entornos Linux distintos (Debian 12 y AlmaLinux 9) mediante llaves SSH y reglas de firewall, entendiendo cómo proteger servicios y controlar qué puertos quedan abiertos. Además, comprobé la diferencia entre virtualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux 9, aplicando buenas prácticas como el uso de un usuario sin privilegios.
 
-
-Luna Pachón:
-
+**Luna Pachón:**  
 Aprendí a publicar y verificar la portabilidad de una imagen propia en Docker Hub y a estructurar la documentación técnica del proyecto en GitHub Pages. Comprendí cómo aislar carpetas compartidas entre usuarios, automatizar tareas con scripts en Bash usando códigos de salida y monitorear el ciclo de vida de los procesos en Linux.
 
-Esteban Orejuela:
-
+**Esteban Orejuela:**  
 Consolidé la orquestación de contenedores en Kubernetes utilizando Minikube, comprobando cómo un Deployment y su ReplicaSet garantizan el escalado y la autorrecuperación automática de Pods. También reforcé la gestión del repositorio, la documentación de errores con fuentes oficiales y la coordinación del trabajo en equipo.
 
-Uso de inteligencia artificial
+## Uso de inteligencia artificial
 
 Utilizamos inteligencia artificial como herramienta de guía para estructurar y redactar de forma técnica nuestra documentación, apoyar la maquetación en HTML y CSS del sitio GitHub Pages y resolver dudas durante la configuración de redes y servicios en las máquinas virtuales.
 
-Repositorio
+## Repositorio y sitio web
 
-https://github.com/orejuela-ex/Proyecto-SO-g04.git
-
-Página del proyecto
-
-https://orejuela-ex.github.io/Proyecto-SO-g04/sprint-1.html
+* **Repositorio:** [https://github.com/orejuela-ex/Proyecto-SO-g04](https://github.com/orejuela-ex/Proyecto-SO-g04)
+* **Sitio en GitHub Pages:** [https://orejuela-ex.github.io/Proyecto-SO-g04/](https://orejuela-ex.github.io/Proyecto-SO-g04/)
 
 <link rel="stylesheet" href="{{ '/recursos/css/style.css' | relative_url }}">
