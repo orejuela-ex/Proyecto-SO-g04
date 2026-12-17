@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g04-rocky-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: g04-rocky
+  template:
+    metadata:
+      labels:
+        app: g04-rocky
+    spec:
+      containers:
+      - name: g04-rocky-container
+        image: sofiaguetio/g04-rocky:1.0
+        command: ["sleep", "infinity"]
