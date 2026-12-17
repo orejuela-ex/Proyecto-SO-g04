@@ -69,8 +69,8 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
 </table>
  Conclusiones
 ° Sobre las máquinas virtuales y la red: Logramos configurar y comunicar dos entornos Linux distinto (Debian y Alma Linux) mediante llaves SSH y reglas de firewall, entiendo cómo proteger servicios y controlar que puertos quedan abiertos hacia afuera.
-Sobre permisos, scripts y procesos: Vimos en la práctica como aislar carpetas compartidas entre usuarios, automatizar tareas con scripts en Bash usando códigos de salida y monitorear el ciclo de la vida de los procesos, incluyendo los estados detenidos y zombis.
-Sobre Docker y el trabajo en equipo: Comprobamos la diferencia entre visualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux, preparando el terreno para los despliegues finales del proyecto.
+° Sobre permisos, scripts y procesos: Vimos en la práctica como aislar carpetas compartidas entre usuarios, automatizar tareas con scripts en Bash usando códigos de salida y monitorear el ciclo de la vida de los procesos, incluyendo los estados detenidos y zombis.
+° Sobre Docker y Kubernetes: Comprobamos la diferencia entre visualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux, para luego publicarlos en Docker Hub y orquestarlos en Kubernetes con minikube, logrando escalado y autorecuperacion automatica de Pods mediante Deployment.
 
 ## Uso de inteligencia artificial
 Utilizamos inteligencia artificial como herramienta de guía para estructurar y redactar de forma técnica nuestra documentación, apoyar la maquetación en HTML y CSS del sitio GitHub Pages, y resolver dudas puntualizadas durante la configuración de red y servicios en las maquinas virtuales.
