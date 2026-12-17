@@ -121,4 +121,4 @@ title: Sprint 3 · Cierre
 
 ## Video de sustentación – Sprint 3
 
-https://youtu.be/5SZQGDvT4Q4?si=rSU244NhqhNGLrTr
+<https://youtu.be/5SZQGDvT4Q4?si=rSU244NhqhNGLrTr>
