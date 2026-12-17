@@ -7,9 +7,9 @@ Montar dos máquinas virtuales con Linux en VirtualBox, configurarlas, publicar 
 
 | Integrante | Parte del proyecto |
 |---|---|
-| Esteban Orejuela | Coordinación, organización del repositorio y documentación del proyecto. |
 | Laura Guetio | Máquinas virtuales, redes, SSH y firewall. |
 | Luna Pachon | Docker, scripts, publicación de imágenes y sitio web|
+| Esteban Orejuela | Coordinación, organización del repositorio y documentación del proyecto. |
 
 # Distribución del grupo
 | VM Gráfica | VM consola | Imagen base de Dockerfila | 
