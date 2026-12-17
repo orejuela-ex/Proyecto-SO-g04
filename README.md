@@ -68,6 +68,7 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
   </tbody>
 </table>
  Conclusiones
+ 
 ° Sobre las máquinas virtuales y la red: Logramos configurar y comunicar dos entornos Linux distinto (Debian y Alma Linux) mediante llaves SSH y reglas de firewall, entiendo cómo proteger servicios y controlar que puertos quedan abiertos hacia afuera.
 
 ° Sobre permisos, scripts y procesos: Vimos en la práctica como aislar carpetas compartidas entre usuarios, automatizar tareas con scripts en Bash usando códigos de salida y monitorear el ciclo de la vida de los procesos, incluyendo los estados detenidos y zombis.
