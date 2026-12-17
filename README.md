@@ -73,7 +73,7 @@ Aquí va el cuadro de mínimo 6 filas (instalador, herramienta de particionado, 
 
 ° Sobre permisos, scripts y procesos: Vimos en la práctica como aislar carpetas compartidas entre usuarios, automatizar tareas con scripts en Bash usando códigos de salida y monitorear el ciclo de la vida de los procesos, incluyendo los estados detenidos y zombis.
 
-° Sobre Docker y Kubernetes: Comprobamos la diferencia entre visualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux, para luego publicarlos en Docker Hub y orquestarlos en Kubernetes con minikube, logrando escalado y autorecuperacion automatica de Pods mediante Deployment.
+° Sobre Docker y Kubernetes: Comprobamos la diferencia entre visualizar un sistema operativo completo y levantar contenedores ligeros con Docker sobre Rocky Linux, para luego publicarlos en Docker Hub y orquestarlos en Kubernetes con Minikube, logrando escalado y autorecuperacion automatica de Pods mediante Deployment.
 
 ## Uso de inteligencia artificial
 Utilizamos inteligencia artificial como herramienta de guía para estructurar y redactar de forma técnica nuestra documentación, apoyar la maquetación en HTML y CSS del sitio GitHub Pages, y resolver dudas puntualizadas durante la configuración de red y servicios en las maquinas virtuales.
